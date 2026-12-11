@@ -4,12 +4,11 @@ plugins {
 }
 
 group = "anon.def9a2a4"
-version = "0.0.19"
+version = "0.0.19-ucucraft.1"
 
 java {
     toolchain {
-        // languageVersion.set(JavaLanguageVersion.of(25))
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -57,6 +56,7 @@ require(defCoreLibJar.isFile) { "defCoreLib jar does not exist: $defCoreLibJar" 
 logger.lifecycle("defCoreLib: $defCoreLibJar")
 
 dependencies {
+    compileOnly(files(findProperty("countriesJar") ?: "../../ucucraft-countries/build/libs/countries-1.3.0.jar"))
     // compileOnly("io.papermc.paper:paper-api:26.1.2.build.60-stable")
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     // compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
@@ -79,6 +79,10 @@ dependencies {
     testImplementation(files(defCoreLibJar))
 }
 
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(21)
+}
+
 tasks.test {
     useJUnitPlatform()
     testLogging { events("failed", "skipped") }
@@ -86,6 +90,8 @@ tasks.test {
 
 tasks {
     processResources {
+        from("../LICENSE.txt")
+        from("../README.md") { rename { "BLOCKSHIPS-README.md" } }
         val props = mapOf("version" to version)
         inputs.properties(props)
         filteringCharset = "UTF-8"

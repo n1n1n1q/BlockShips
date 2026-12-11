@@ -1275,6 +1275,8 @@ public class DisplayShip implements Listener {
             }
         }
 
+        if (shipType != null && !CountryShipAccess.allowed(p, shipType)) return;
+
         // Get the ship model for this ship type
         ShipModel shipModel = shipModels.get(shipType);
         if (shipModel == null) {
@@ -1687,6 +1689,7 @@ public class DisplayShip implements Listener {
     /** Seat the player on {@code seat} (seat index {@code seatIndex}) unless someone already sits there. */
     private void mountSeat(Player player, ShipInstance inst, Shulker seat, int seatIndex) {
         if (ShipInstance.seatOccupied(seat)) return;
+        if (seatIndex == 0 && !CountryShipAccess.allowed(player, inst.shipType)) return;
         ShipInstance.setCameraDistance(seat, inst.cameraDistance());
         seat.addPassenger(player);
         inst.occupySeat(seatIndex);
@@ -1697,15 +1700,21 @@ public class DisplayShip implements Listener {
     private void mountFirstAvailableSeat(Player player, ShipInstance inst) {
         Shulker availableSeatShulker = inst.getFirstAvailableSeatShulker();
         if (availableSeatShulker == null) return;
+        int idx = inst.seatShulkers.indexOf(availableSeatShulker);
+        if (idx == 0 && !CountryShipAccess.allowed(player, inst.shipType)) {
+            for (int passenger = 1; passenger < inst.seatShulkers.size(); passenger++) {
+                Shulker seat = inst.seatShulkers.get(passenger);
+                if (seat != null && !ShipInstance.seatOccupied(seat)) {
+                    mountSeat(player, inst, seat, passenger);
+                    break;
+                }
+            }
+            return;
+        }
+        if (idx < 0) return;
         ShipInstance.setCameraDistance(availableSeatShulker, inst.cameraDistance());
         availableSeatShulker.addPassenger(player);
-        // Mark seat as occupied (extract seat index from shulker tags; delegated ships resolve via the
-        // populated seatShulkers list since their seats carry corelib tags, not shipseat:{seatIdx}).
-        int idx = ShipTags.extractSeatIndex(availableSeatShulker.getScoreboardTags());
-        if (idx < 0) idx = inst.seatShulkers.indexOf(availableSeatShulker);
-        if (idx >= 0) {
-            inst.occupySeat(idx);
-        }
+        inst.occupySeat(idx);
         recordShulkerInteraction(player.getUniqueId());
     }
 
@@ -2622,6 +2631,10 @@ public class DisplayShip implements Listener {
         // and let vanilla plant exactly the untracked head this exists to prevent.
         ItemStack item = event.getItem();
         if (!isShipWheel(item)) return;
+        if (!CountryShipAccess.allowed(event.getPlayer(), "ship_wheel")) {
+            event.setCancelled(true);
+            return;
+        }
 
         Block clickedBlock = event.getClickedBlock();
         if (clickedBlock == null) return;

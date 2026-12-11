@@ -2395,6 +2395,7 @@ public class ShipWheelManager {
      * Assembles a custom ship from blocks around the wheel.
      */
     public boolean assembleShip(Player player, ShipWheelData wheelData) {
+        if (!anon.def9a2a4.blockships.CountryShipAccess.allowed(player, "custom")) return false;
         // Track W (R0): resolve the REAL state, not the raw flag. A LOADED/loading ship blocks re-assembly; an
         // ORPHAN (stale link from an out-of-band ship death) self-heals here so the player can assemble again —
         // this is the fix for the "wheel confused about assembled, Assemble refuses" symptom.
