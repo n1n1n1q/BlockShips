@@ -103,7 +103,7 @@ jobs:
       - name: Check out Countries
         uses: actions/checkout@v4
         with:
-          repository: n1n1n1q/ucucraft-countries
+          repository: ucucraft/ucucraft-countries
           path: countries
           persist-credentials: false
 
