@@ -867,7 +867,7 @@ public class ShipInstance {
         appendPropulsionStatus(bar);
 
         // Send to action bar
-        player.sendActionBar(net.kyori.adventure.text.Component.text(bar.toString()));
+        anon.def9a2a4.blockships.util.ActionBars.send(player, net.kyori.adventure.text.Component.text(bar.toString()));
     }
 
     /**

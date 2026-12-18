@@ -2238,7 +2238,7 @@ public class DisplayShip implements Listener {
         if (attacker != null) {
             int displayHealth = (int) java.lang.Math.ceil(java.lang.Math.max(0, newHealth));
             String healthText = "§cShip Health: §f" + displayHealth + "/" + (int) maxHealth;
-            attacker.sendActionBar(net.kyori.adventure.text.Component.text(healthText));
+            anon.def9a2a4.blockships.util.ActionBars.send(attacker, net.kyori.adventure.text.Component.text(healthText));
         }
 
         // Damage feedback effects
@@ -2429,7 +2429,7 @@ public class DisplayShip implements Listener {
             if (seat != null && seat.isValid()) {
                 for (Entity passenger : seat.getPassengers()) {
                     if (passenger instanceof Player player) {
-                        player.sendActionBar(net.kyori.adventure.text.Component.text(healthText));
+                        anon.def9a2a4.blockships.util.ActionBars.send(player, net.kyori.adventure.text.Component.text(healthText));
                     }
                 }
             }
