@@ -806,6 +806,12 @@ public class ShipInstance {
             }
         }
         if (player != null && player.isDead()) player = null;
+        // Recheck restored seats, cushion transfers and country changes while already under way.
+        if (player != null && (!player.getUniqueId().equals(lastDriverId) || player.getTicksLived() % 20 == 0)
+                && !CountryShipAccess.allowed(player, shipType)) {
+            driverShulker.removePassenger(player);
+            player = null;
+        }
 
         // Inputs belong to the player who sent them. With nobody at the helm, or a different player there than
         // last tick, drop them — otherwise a dismount that skipped freeSeat leaves a ghost throttle for whoever
@@ -861,7 +867,7 @@ public class ShipInstance {
         appendPropulsionStatus(bar);
 
         // Send to action bar
-        player.sendActionBar(net.kyori.adventure.text.Component.text(bar.toString()));
+        anon.def9a2a4.blockships.util.ActionBars.send(player, net.kyori.adventure.text.Component.text(bar.toString()));
     }
 
     /**

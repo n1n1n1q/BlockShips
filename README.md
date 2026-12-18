@@ -1,5 +1,12 @@
 # BlockShips
 
+## UCUCraft edition
+
+**Modified by UCUCraft on 2026-12-11** from def9a2a4’s BlockShips 0.0.19 at `e05116c`. This edition checks country eras before deploying a kit, placing a wheel, assembling a custom hull or piloting. Passenger seats remain available for ferry travel. Countries owns the crafting rules and fleet thresholds. Copyright (c) 2025 def9a2a4. [Original project](https://github.com/def9a2a4/BlockShips) · [License](LICENSE.txt)
+
+Build Countries first with Java 25. Its default artifact is `../ucucraft-countries/build/libs/countries-1.3.0.jar` relative to this checkout. To use another artifact pass `-PcountriesJar=/absolute/path/to/countries.jar` to Gradle in `blockships/`. Use `make build` with a sibling defCoreLib checkout or `make build DEFCORELIB_JAR=/absolute/path/to/defCoreLib.jar`. Install the resulting BlockShips jar alongside DefCoreLib 0.5.0 and the updated Countries jar for the UCUCraft fleet. The maintained server target is Paper 26.4 and Java 25.
+
+
 [![Download on Modrinth](https://img.shields.io/badge/download-modrinth-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/plugin/blockships) [![Join the Discord](https://img.shields.io/badge/discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://def9a2a4.github.io/discord.html)
 
 A Minecraft plugin that lets players create rideable, physics-enabled ships. Build custom ships from blocks or spawn pre-built vessels, then sail the seas or take to the skies. All of this *without any client side mods or resource packs!*

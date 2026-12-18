@@ -3,9 +3,9 @@ main: anon.def9a2a4.blockships.BlockShipsPlugin
 version: ${version}
 api-version: 1.21
 author: def9a2a4
-description: Rideable display entity ships with collision and persistence.
+description: UCUCraft edition of BlockShips with country-era gates for crafting, launching, assembly and piloting.
 depend: [DefCoreLib]
-softdepend: [ProtocolLib, WorldGuard, Multiverse-Core]
+softdepend: [Countries, ProtocolLib, WorldGuard, Multiverse-Core]
 
 commands:
   blockships:
